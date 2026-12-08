@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: nobita-vip
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: ADMIN_PASSWORD
+        value: NB24
+      - key: NOBITA_AUTOSTART
+        value: "0"

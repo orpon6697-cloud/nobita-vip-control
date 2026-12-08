@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070b">
+  <meta name="description" content="NOBITA NB24 — secure admin sign in.">
+  <title>NOBITA · Sign in</title>
+  <link rel="stylesheet" href="/assets/panel.css">
+</head>
+<body class="login-body">
+  <main class="login-wrap">
+    <section class="login-card" aria-label="Sign in">
+      <div class="brand-big" aria-hidden="true">◆</div>
+      <h1>NOBITA</h1>
+      <p class="login-sub">NB24 · BR RANK GLORY · 24/7 CONTROL</p>
+      <form id="login-form" autocomplete="on">
+        <label for="password">Admin password</label>
+        <input id="password" name="password" type="password" inputmode="text"
+               autocomplete="current-password" placeholder="Enter your password" required autofocus>
+        <button class="btn btn-gold" id="login-btn" type="submit">SIGN IN</button>
+        <p class="error" id="login-error" hidden></p>
+      </form>
+      <p class="login-hint">
+        Account: <code>NB</code> · Set <code>ADMIN_PASSWORD</code> before going online.<br>
+        Default: <code>NB24</code> (change it).
+      </p>
+    </section>
+  </main>
+  <script src="/assets/panel.js"></script>
+</body>
+</html>

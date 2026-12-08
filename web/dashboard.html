@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070b">
+  <title>NOBITA · NB24 Control Center</title>
+  <link rel="stylesheet" href="/assets/panel.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">◆</div>
+        <div>
+          <div class="brand-name">NOBITA</div>
+          <div class="brand-sub">NB24 · CONTROL CENTER · 24/7</div>
+        </div>
+      </div>
+      <div class="top-meta">
+        <span class="live-pill offline" id="engine-pill">
+          <span class="dot"></span><span id="engine-text">CONNECTING</span>
+        </span>
+        <span class="uptime" id="uptime">—</span>
+        <button class="icon-btn" id="logout-btn" title="Sign out" aria-label="Sign out">⏻</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <button class="tab active" data-tab="overview">OVERVIEW</button>
+      <button class="tab" data-tab="accounts">ACCOUNTS <span class="count" id="tab-accounts-count">0</span></button>
+      <button class="tab" data-tab="squads">SQUADS <span class="count" id="tab-squads-count">0</span></button>
+      <button class="tab" data-tab="create">CREATE</button>
+      <button class="tab" data-tab="logs">LOGS</button>
+    </nav>
+
+    <main>
+      <!-- Overview -->
+      <section class="section active" id="section-overview">
+        <div class="stats-grid">
+          <div class="stat accent-green">
+            <div class="stat-label">Online bots</div>
+            <div class="stat-value" id="st-online">0</div>
+            <div class="stat-note" id="st-online-note">of 0 accounts</div>
+          </div>
+          <div class="stat accent-cyan">
+            <div class="stat-label">Accounts</div>
+            <div class="stat-value" id="st-accounts">0</div>
+            <div class="stat-note">in memory</div>
+          </div>
+          <div class="stat accent-gold">
+            <div class="stat-label">Matches</div>
+            <div class="stat-value" id="st-matches">0</div>
+            <div class="stat-note" id="st-matches-note">0 started</div>
+          </div>
+          <div class="stat accent-violet">
+            <div class="stat-label">Glory</div>
+            <div class="stat-value" id="st-glory">0</div>
+            <div class="stat-note">total saved</div>
+          </div>
+          <div class="stat accent-amber">
+            <div class="stat-label">EXP / hour</div>
+            <div class="stat-value" id="st-exp">0</div>
+            <div class="stat-note">gained rate</div>
+          </div>
+          <div class="stat accent-cyan">
+            <div class="stat-label">Uptime</div>
+            <div class="stat-value" id="st-uptime">—</div>
+            <div class="stat-note">session</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Quick control</h2>
+              <p class="panel-sub">The engine runs on the server 24/7. These buttons control it live.</p>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-green" id="btn-start-all">▶ START ALL</button>
+            <button class="btn btn-danger" id="btn-stop-all">■ STOP ALL</button>
+            <button class="btn btn-cyan" id="btn-refresh">⟳ REFRESH</button>
+          </div>
+          <div class="mini-list" id="engine-facts"></div>
+        </div>
+      </section>
+
+      <!-- Accounts -->
+      <section class="section" id="section-accounts">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Add existing account</h2>
+              <p class="panel-sub">Import a UID/password and start its worker.</p>
+            </div>
+          </div>
+          <form class="form-grid" id="account-add-form">
+            <div class="field">
+              <label for="add-uid">UID</label>
+              <input class="input" id="add-uid" autocomplete="off" placeholder="Guest UID" required>
+            </div>
+            <div class="field">
+              <label for="add-password">Password</label>
+              <input class="input" id="add-password" type="password" autocomplete="new-password" placeholder="Password" required>
+            </div>
+            <div class="field">
+              <label for="add-region">Server</label>
+              <select class="select" id="add-region">
+                <option value="BD">🇧🇩 BD — Bangladesh</option>
+                <option value="IND">🇮🇳 IND — India</option>
+                <option value="BR">BR</option>
+                <option value="US">US</option>
+                <option value="NA">NA</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="add-clan">Clan (optional)</label>
+              <input class="input" id="add-clan" inputmode="numeric" placeholder="Clan / Guild ID" autocomplete="off">
+            </div>
+            <button class="btn btn-gold form-actions" type="submit" style="grid-column:1/-1;justify-self:end">ADD &amp; START</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Accounts</h2>
+              <p class="panel-sub">All bot accounts in memory.</p>
+            </div>
+          </div>
+          <div class="field" style="max-width:340px;margin-bottom:12px">
+            <label for="guild-id-input">Guild ID (JOIN CLAN button er jonno)</label>
+            <input class="input" id="guild-id-input" inputmode="numeric" placeholder="e.g. 8536357841" autocomplete="off">
+          </div>
+          <div class="accounts-grid" id="accounts-grid"></div>
+        </div>
+      </section>
+
+      <!-- Squads -->
+      <section class="section" id="section-squads">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Squads</h2>
+              <p class="panel-sub">Saved team groups on the server.</p>
+            </div>
+          </div>
+          <div class="teams-grid" id="teams-grid"></div>
+        </div>
+      </section>
+
+      <!-- Create -->
+      <section class="section" id="section-create">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Create new accounts</h2>
+              <p class="panel-sub">Auto-register fresh NB guest accounts on the BD or IND server and launch them as BR bots.</p>
+            </div>
+          </div>
+          <form class="form-grid" id="create-form" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+            <div class="field">
+              <label for="create-count">How many accounts?</label>
+              <select class="select" id="create-count">
+                <option value="1">1 account</option>
+                <option value="2">2 accounts</option>
+                <option value="3">3 accounts</option>
+                <option value="4" selected>4 accounts (one squad)</option>
+                <option value="8">8 accounts (two squads)</option>
+                <option value="12">12 accounts (three squads)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="create-server">Server</label>
+              <select class="select" id="create-server">
+                <option value="BD">🇧🇩 BD — Bangladesh</option>
+                <option value="IND">🇮🇳 IND — India</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="create-clan">Guild ID (optional)</label>
+              <input class="input" id="create-clan" inputmode="numeric" placeholder="e.g. 8536357841" autocomplete="off">
+            </div>
+            <div class="field">
+              <label>Progress</label>
+              <p class="form-note" style="margin:0">Watch the <b>LOGS</b> tab live while accounts are being created.</p>
+            </div>
+            <button class="btn btn-gold" type="submit" style="grid-column:1/-1;justify-self:end">CREATE &amp; LAUNCH</button>
+          </form>
+          <p class="form-note">Uses the engine auto-generator from the file. New accounts are saved, then their workers start automatically. Use <b>JOIN CLAN</b> on an account card after creation to add it to a guild.</p>
+        </div>
+      </section>
+
+      <!-- Logs -->
+      <section class="section" id="section-logs">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Live logs</h2>
+              <p class="panel-sub">Latest engine events.</p>
+            </div>
+          </div>
+          <div class="log-toolbar">
+            <div class="log-filters">
+              <button class="chip-btn active" data-level="all">ALL</button>
+              <button class="chip-btn" data-level="success">SUCCESS</button>
+              <button class="chip-btn" data-level="warning">WARNING</button>
+              <button class="chip-btn" data-level="error">ERROR</button>
+              <button class="chip-btn" data-level="info">INFO</button>
+            </div>
+          </div>
+          <div class="log-list" id="log-list"></div>
+        </div>
+      </section>
+
+      <div class="footer"><b>NOBITA</b> · NB24 BR RANK GLORY · WEB CONTROL CENTER</div>
+    </main>
+  </div>
+  <div class="toast-wrap" id="toasts"></div>
+  <script src="/assets/panel.js"></script>
+</body>
+</html>

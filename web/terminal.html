@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070b">
+  <title>NOBITA · VIP ULTRA Terminal</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#04070b;--panel:#0a0f16;--border:rgba(212,175,55,.35);
+      --text:#eef1ff;--muted:#8b94bd;--gold:#d4af37;--cyan:#22d3ee;--green:#34d399;--red:#f87171;
+      --grad:linear-gradient(135deg,#d4af37,#22d3ee,#d4af37);
+    }
+    html,body{height:100%}
+    body{
+      font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      background:var(--bg);color:var(--text);min-height:100vh;padding:14px 12px 28px;
+      background-image:
+        radial-gradient(900px 500px at 0% 0%,rgba(212,175,55,.10),transparent 60%),
+        radial-gradient(900px 500px at 100% 0%,rgba(34,211,238,.10),transparent 60%),
+        radial-gradient(800px 500px at 50% 110%,rgba(168,85,247,.10),transparent 60%);
+      overflow-x:hidden;
+    }
+    .wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+    .card{
+      background:linear-gradient(180deg,rgba(16,22,34,.92),rgba(6,9,15,.96));
+      border-radius:18px;padding:13px 14px;position:relative;border:1px solid var(--border);
+      box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 0 22px rgba(212,175,55,.05);
+    }
+    .card::before{
+      content:"";position:absolute;inset:-1px;border-radius:19px;padding:1px;pointer-events:none;
+      background:linear-gradient(135deg,rgba(212,175,55,.9),rgba(34,211,238,.65),rgba(168,85,247,.6));
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;
+    }
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{
+      width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:21px;
+      color:var(--cyan);border:2px solid transparent;
+      background:linear-gradient(#0a0f16,#0a0f16) padding-box,linear-gradient(135deg,var(--gold),var(--cyan)) border-box;
+      box-shadow:0 0 18px rgba(34,211,238,.35);
+    }
+    .brand b{font-size:19px;letter-spacing:2.5px;display:block}
+    .brand small{font-size:9.5px;letter-spacing:2px;color:var(--gold);font-weight:800}
+    .pills{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+    .pill{
+      font-size:10.5px;font-weight:800;letter-spacing:1px;padding:7px 12px;border-radius:99px;
+      border:1px solid var(--border);background:rgba(255,255,255,.03);display:inline-flex;align-items:center;gap:6px;color:var(--text);text-decoration:none;
+    }
+    .pill.cyan{color:var(--cyan);border-color:rgba(34,211,238,.5)}
+    .pill.gold{color:var(--gold);border-color:rgba(212,175,55,.55)}
+    .pill.green{color:var(--green);border-color:rgba(52,211,153,.5)}
+    .dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+    .engine{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .engine-name{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13.5px;letter-spacing:.5px}
+    .engine-name .diamond{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--gold);border:1px solid rgba(212,175,55,.5);font-size:12px}
+    .engine-name small{color:var(--muted);font-weight:600;font-size:11px}
+    .engine-meta{display:flex;align-items:center;gap:8px;font-size:11px}
+    .arrow{color:var(--cyan)}
+    .check{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(52,211,153,.6);color:var(--green);font-size:10px}
+    .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+    .btn{
+      font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:.8px;padding:9px 14px;border-radius:99px;
+      border:1px solid rgba(212,175,55,.4);background:rgba(212,175,55,.06);color:var(--text);cursor:pointer;
+      transition:transform .15s,filter .15s,background .15s;
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(212,175,55,.14)}
+    .btn:active{transform:scale(.97)}
+    .btn.cyan{border-color:rgba(34,211,238,.5);color:var(--cyan);background:rgba(34,211,238,.07)}
+    .btn.red{border-color:rgba(248,113,113,.5);color:var(--red);background:rgba(248,113,113,.07)}
+    .btn.green{border-color:rgba(52,211,153,.5);color:var(--green);background:rgba(52,211,153,.07)}
+    .btn.gold{color:var(--gold)}
+    .console-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .console-title{font-size:12px;font-weight:900;letter-spacing:1.5px;display:flex;align-items:center;gap:8px}
+    .lights{display:flex;gap:5px}
+    .lights i{width:9px;height:9px;border-radius:50%}
+    .console-head .status{font-size:10.5px;font-weight:800;letter-spacing:1px;color:var(--green)}
+    .console-head .icons{display:flex;gap:8px;color:var(--muted);font-size:11px}
+    #out{
+      background:#020408;border:1px solid rgba(212,175,55,.18);border-radius:12px;
+      height:46vh;min-height:260px;overflow:auto;padding:12px;font-size:11.5px;line-height:1.65;
+      white-space:pre-wrap;word-break:break-word;color:#c9d4f0;
+      box-shadow:inset 0 0 30px rgba(0,0,0,.8);
+    }
+    #out .l-you{color:var(--gold)}
+    #out .l-exit{color:var(--red)}
+    #out .l-term{color:var(--cyan)}
+    #out .l-ok{color:var(--green)}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .controls .btn{flex:1;min-width:120px;text-align:center;padding:13px 10px;border-radius:16px;font-size:12px}
+    .inputbar{display:flex;gap:8px;align-items:center}
+    .inputbar span{color:var(--gold);font-weight:900}
+    #cmd{
+      flex:1;padding:12px 14px;border-radius:14px;background:rgba(5,8,18,.85);
+      border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:12.5px;outline:none;
+    }
+    #cmd:focus{border-color:rgba(34,211,238,.65);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+    #send{
+      width:46px;height:44px;border-radius:14px;border:1px solid rgba(34,211,238,.5);
+      background:rgba(34,211,238,.1);color:var(--cyan);font-size:18px;cursor:pointer;
+    }
+    .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;color:#fff;
+      border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;max-width:90vw}
+    .toast.show{opacity:1}
+    @media(max-width:520px){.brand b{font-size:16px}.logo{width:40px;height:40px;font-size:18px}#out{height:40vh}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card top">
+    <div class="brand">
+      <div class="logo">N</div>
+      <div><b>NOBITA</b><small>VIP ULTRA</small></div>
+    </div>
+    <div class="pills">
+      <a class="pill cyan" href="/dashboard">→ Control</a>
+      <span class="pill gold">👑 VIP</span>
+      <span class="pill green"><span class="dot"></span>Run · <span id="clock">--:--</span></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="engine">
+      <div class="engine-name"><span class="diamond">◆</span> NOBITA ENGINE <small>· main.py</small></div>
+      <div class="engine-meta">
+        <span class="arrow">▶ ▶</span>
+        <span class="check" id="engine-check">✓</span>
+        <span class="pill green" style="padding:5px 10px"><span class="dot" id="engine-dot"></span><span id="engine-state">00:00:00</span></span>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn" onclick="autoRun()">AUTO</button>
+      <button class="btn" onclick="menu()">MENU</button>
+      <button class="btn" onclick="loadExisting()">LOAD</button>
+      <button class="btn red" onclick="stopTerm()">STOP</button>
+      <button class="btn cyan" onclick="statusTerm()">STATUS</button>
+      <button class="btn" onclick="clearTerm()">Clear</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="console-head">
+      <div class="console-title">
+        <span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+        NOBITA ROYAL LIGHTING
+      </div>
+      <span class="status" id="console-status">ONLINE</span>
+      <div class="icons"><span>⧉</span><span>●</span></div>
+    </div>
+    <div id="out">[term] waiting for output…</div>
+  </div>
+
+  <div class="card">
+    <div class="controls">
+      <button class="btn gold" onclick="startTerm()">▶ START VIP</button>
+      <button class="btn red" onclick="stopTerm()">■ STOP</button>
+      <button class="btn green" onclick="restartTerm()">↻ RESTART</button>
+    </div>
+  </div>
+
+  <div class="card inputbar">
+    <span>$</span>
+    <input id="cmd" placeholder="Enter command…  (1 / 2 / 3)" autocomplete="off" autocapitalize="off">
+    <button id="send" onclick="sendCmd()">➤</button>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var out = $("out"), cmd = $("cmd");
+  var lastCount = -1;
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  function post(url, body){
+    return fetch(url, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body||{})})
+      .then(function(r){ return r.json(); });
+  }
+  function classify(line){
+    if (line.indexOf("[you]") >= 0) return "l-you";
+    if (line.indexOf("[exit]") >= 0) return "l-exit";
+    if (line.indexOf("[term]") >= 0) return "l-term";
+    if (line.indexOf("OK") >= 0 || line.indexOf("success") >= 0) return "l-ok";
+    return "";
+  }
+  function render(lines){
+    var atBottom = out.scrollTop + out.clientHeight >= out.scrollHeight - 40;
+    out.innerHTML = lines.map(function(l){
+      var cls = classify(l);
+      return '<div class="' + cls + '">' + l.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;") + '</div>';
+    }).join("") || "[term] waiting for output…";
+    if (atBottom) out.scrollTop = out.scrollHeight;
+  }
+  function fmtUp(s){
+    s = Math.max(0, parseInt(s||0,10));
+    var h = String(Math.floor(s/3600)).padStart(2,"0"),
+        m = String(Math.floor((s%3600)/60)).padStart(2,"0"),
+        sec = String(s%60).padStart(2,"0");
+    return h + ":" + m + ":" + sec;
+  }
+  function poll(){
+    fetch("/api/term/output", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+      if (d.output && d.output.length !== lastCount){ lastCount = d.output.length; render(d.output); }
+      $("engine-state").textContent = d.running ? fmtUp(d.uptime) : "IDLE";
+      $("engine-dot").style.background = d.running ? "#34d399" : "#8b94bd";
+      $("console-status").textContent = d.running ? "ONLINE" : "STANDBY";
+      $("console-status").style.color = d.running ? "#34d399" : "#8b94bd";
+    }).catch(function(){});
+  }
+  function tickClock(){
+    var d = new Date();
+    $("clock").textContent = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+  }
+
+  window.startTerm = function(){
+    post("/api/term/start").then(function(d){ toast(d.msg || "started"); poll(); });
+  };
+  window.stopTerm = function(){
+    post("/api/term/stop").then(function(d){ toast(d.msg || "stopped"); poll(); });
+  };
+  window.restartTerm = function(){
+    post("/api/term/stop").then(function(){ return post("/api/term/start"); }).then(function(d){ toast(d.msg || "restarted"); poll(); });
+  };
+  window.clearTerm = function(){ post("/api/term/clear").then(function(){ lastCount = -1; poll(); }); };
+  window.statusTerm = function(){
+    fetch("/api/term/output", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+      toast(d.running ? ("Running · " + fmtUp(d.uptime) + " · PID " + d.pid) : "Engine not running");
+    });
+  };
+  window.autoRun = function(){
+    post("/api/term/start").then(function(){
+      setTimeout(function(){ post("/api/term/input", {text:"1"}); }, 1800);
+      toast("AUTO · option 1 sent"); poll();
+    });
+  };
+  window.menu = function(){
+    post("/api/term/start").then(function(){ toast("Menu shown in console"); poll(); });
+  };
+  window.loadExisting = function(){
+    post("/api/term/input", {text:"3"}).then(function(d){
+      if (!d.ok) { toast(d.msg); return; }
+      toast("LOAD · option 3 sent");
+    });
+  };
+  window.sendCmd = function(){
+    var t = cmd.value.trim();
+    if (!t) return;
+    post("/api/term/input", {text:t}).then(function(d){
+      if (!d.ok) toast(d.msg); else cmd.value = "";
+    });
+  };
+
+  cmd.addEventListener("keydown", function(e){ if (e.key === "Enter") sendCmd(); });
+  tickClock(); setInterval(tickClock, 15000);
+  poll(); setInterval(poll, 1200);
+})();
+</script>
+</body>
+</html>
