@@ -105,6 +105,17 @@
     .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;color:#fff;
       border:1px solid var(--border);padding:10px 16px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;max-width:90vw}
     .toast.show{opacity:1}
+    .fab{
+      position:fixed;right:16px;bottom:18px;width:56px;height:56px;border-radius:50%;z-index:98;cursor:pointer;
+      display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:.5px;color:var(--gold);
+      border:2px solid transparent;background:linear-gradient(#0a0f16,#0a0f16) padding-box,linear-gradient(135deg,var(--gold),var(--cyan)) border-box;
+      box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 18px rgba(212,175,55,.35);
+      transition:transform .18s, box-shadow .18s;
+    }
+    .fab:hover{transform:scale(1.07);box-shadow:0 10px 34px rgba(0,0,0,.7),0 0 26px rgba(34,211,238,.45)}
+    .fab:active{transform:scale(.95)}
+    .console-card.minimized #out{display:none}
+    .console-card.minimized{padding-bottom:13px}
     @media(max-width:520px){.brand b{font-size:16px}.logo{width:40px;height:40px;font-size:18px}#out{height:40vh}}
   </style>
 </head>
@@ -142,7 +153,7 @@
     </div>
   </div>
 
-  <div class="card">
+  <div class="card console-card" id="console-card">
     <div class="console-head">
       <div class="console-title">
         <span class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
@@ -170,6 +181,7 @@
 
 </div>
 <div class="toast" id="toast"></div>
+<button class="fab" id="fab" title="Live console" aria-label="Show live console">N9B</button>
 
 <script>
 (function(){
@@ -261,6 +273,14 @@
   };
 
   cmd.addEventListener("keydown", function(e){ if (e.key === "Enter") sendCmd(); });
+
+  var fab = $("fab"), consoleCard = $("console-card");
+  fab.addEventListener("click", function(){
+    var mini = consoleCard.classList.toggle("minimized");
+    fab.title = mini ? "Show live console" : "Hide live console";
+    if (!mini) { out.scrollTop = out.scrollHeight; }
+  });
+
   tickClock(); setInterval(tickClock, 15000);
   poll(); setInterval(poll, 1200);
 })();
